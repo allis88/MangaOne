@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="820" viewBox="0 0 1400 820" role="img" aria-labelledby="title desc">
+  <title id="title">MangaOne UML class diagram</title>
+  <desc id="desc">Domain classes for users, manga series, chapters, library entries, progress, comments and avatars, with their associations.</desc>
+  <defs>
+    <marker id="assoc" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0L9 4.5L0 9" fill="none" stroke="#8ca0c8" stroke-width="1.5"/></marker>
+    <style>
+      .bg{fill:#0a1020}.title{font:700 25px Arial,sans-serif;fill:#f4f7ff}.sub{font:14px Arial,sans-serif;fill:#93a2c2}
+      .node{fill:#121d33;stroke:#435476;stroke-width:1.5}.head{fill:#182746}.line{stroke:#435476;stroke-width:1}
+      .cls{font:700 16px Arial,sans-serif;fill:#d7d4ff}.field{font:13px Arial,sans-serif;fill:#d2dced}.method{font:12px Arial,sans-serif;fill:#9ee3d0}
+      .edge{stroke:#8ca0c8;stroke-width:1.8;fill:none}.mult{font:12px Arial,sans-serif;fill:#dce7ff}
+      .foot{font:13px Arial,sans-serif;fill:#b5c2dc}.tag{font:700 10px Arial,sans-serif;letter-spacing:1px;fill:#95a6c8}
+    </style>
+  </defs>
+  <rect class="bg" width="1400" height="820" rx="26"/>
+  <text class="title" x="42" y="48">UML · domänens klasser och relationer</text>
+  <text class="sub" x="42" y="75">Pilarna visar associationer som EF Core konfigurerar i MangaOneDb. Siffrorna visar kardinalitet.</text>
+  <path class="edge" d="M290 160H430" marker-end="url(#assoc)"/><text class="mult" x="320" y="148">1 — 0..1</text>
+  <path class="edge" d="M168 238V292H390V350" marker-end="url(#assoc)"/><text class="mult" x="178" y="278">1 — *</text>
+  <path class="edge" d="M1060 230V296H520V350" marker-end="url(#assoc)"/><text class="mult" x="790" y="285">1 — *</text>
+  <path class="edge" d="M1194 230V350" marker-end="url(#assoc)"/><text class="mult" x="1206" y="298">1 — *</text>
+  <path class="edge" d="M168 238V555H612V610" marker-end="url(#assoc)"/><text class="mult" x="190" y="546">1 — *</text>
+  <path class="edge" d="M1130 490V560H790V610" marker-end="url(#assoc)"/><text class="mult" x="930" y="551">1 — *</text>
+  <path class="edge" d="M168 238V620" marker-end="url(#assoc)"/><text class="mult" x="178" y="590">1 — *</text>
+  <path class="edge" d="M960 170H930V540H290V620" marker-end="url(#assoc)"/><text class="mult" x="580" y="530">1 — *</text>
+
+  <g>
+    <rect class="node" x="42" y="102" width="248" height="136" rx="10"/><path class="head" d="M52 102H280Q290 102 290 112V137H42V112Q42 102 52 102Z"/><text class="cls" x="58" y="125">User</text><path class="line" d="M42 137H290"/>
+    <text class="field" x="58" y="160">+ Id: int</text><text class="field" x="58" y="180">+ Username: string</text><text class="field" x="58" y="200">+ Role: string</text><text class="method" x="58" y="222">+ SetRole() · Ban()</text>
+  </g>
+  <g>
+    <rect class="node" x="430" y="102" width="245" height="120" rx="10"/><path class="head" d="M440 102H665Q675 102 675 112V137H430V112Q430 102 440 102Z"/><text class="cls" x="446" y="125">UserAvatar</text><path class="line" d="M430 137H675"/>
+    <text class="field" x="446" y="160">+ UserId: int (PK + FK)</text><text class="field" x="446" y="180">+ ContentType: string</text><text class="field" x="446" y="200">+ Data: byte[]</text>
+  </g>
+  <g>
+    <rect class="node" x="960" y="92" width="390" height="138" rx="10"/><path class="head" d="M970 92H1340Q1350 92 1350 102V127H960V102Q960 92 970 92Z"/><text class="cls" x="976" y="115">MangaSeries</text><path class="line" d="M960 127H1350"/>
+    <text class="field" x="976" y="151">+ Id · Title · Author · Genre · Status</text><text class="field" x="976" y="173">+ ApprovalStatus · SubmittedById?</text><text class="method" x="976" y="204">+ Submit() · Approve() · Reject() · Update()</text>
+  </g>
+  <g>
+    <rect class="node" x="270" y="350" width="300" height="140" rx="10"/><path class="head" d="M280 350H560Q570 350 570 360V385H270V360Q270 350 280 350Z"/><text class="cls" x="286" y="373">LibraryEntry</text><path class="line" d="M270 385H570"/>
+    <text class="field" x="286" y="410">+ UserId: int (FK)</text><text class="field" x="286" y="431">+ MangaSeriesId: int (FK)</text><text class="field" x="286" y="452">+ ReadingStatus? · IsFavorite</text><text class="method" x="286" y="477">+ SetReadingStatus() · SetFavorite()</text>
+  </g>
+  <g>
+    <rect class="node" x="1000" y="350" width="350" height="140" rx="10"/><path class="head" d="M1010 350H1340Q1350 350 1350 360V385H1000V360Q1000 350 1010 350Z"/><text class="cls" x="1016" y="373">Chapter</text><path class="line" d="M1000 385H1350"/>
+    <text class="field" x="1016" y="410">+ MangaSeriesId: int (FK)</text><text class="field" x="1016" y="431">+ ChapterNumber: int · Title: string</text><text class="field" x="1016" y="452">+ PageUrls: List&lt;string&gt;</text><text class="method" x="1016" y="477">+ Update() · validates page links</text>
+  </g>
+  <g>
+    <rect class="node" x="470" y="610" width="380" height="145" rx="10"/><path class="head" d="M480 610H840Q850 610 850 620V645H470V620Q470 610 480 610Z"/><text class="cls" x="486" y="633">ChapterProgress</text><path class="line" d="M470 645H850"/>
+    <text class="field" x="486" y="670">+ UserId: int (FK) · ChapterId: int (FK)</text><text class="field" x="486" y="691">+ IsRead: bool · LastReadPage: int</text><text class="method" x="486" y="722">+ SetRead() · SetPage(page, pageCount)</text>
+  </g>
+  <g>
+    <rect class="node" x="42" y="620" width="248" height="130" rx="10"/><path class="head" d="M52 620H280Q290 620 290 630V655H42V630Q42 620 52 620Z"/><text class="cls" x="58" y="643">Comment</text><path class="line" d="M42 655H290"/>
+    <text class="field" x="58" y="680">+ UserId · MangaSeriesId</text><text class="field" x="58" y="701">+ ChapterId?: int</text><text class="method" x="58" y="728">+ Body · CreatedAt</text>
+  </g>
+  <text class="tag" x="890" y="592">MANGA SERIES HAS MANY CHAPTERS</text>
+  <text class="foot" x="890" y="620">User ↔ MangaSeries is many-to-many through LibraryEntry.</text>
+  <text class="foot" x="890" y="644">User ↔ Chapter is many-to-many through ChapterProgress.</text>
+  <text class="foot" x="890" y="668">Comment belongs to a user and series; ChapterId is optional.</text>
+  <text class="foot" x="890" y="692">Unique user/series and user/chapter pairs prevent duplicates.</text>
+  <text class="foot" x="890" y="716">Deleting a series cascades to its chapters and dependent rows.</text>
+</svg>

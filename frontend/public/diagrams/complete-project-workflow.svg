@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="820" viewBox="0 0 1440 820">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#91A5C9"/>
+    </marker>
+    <style>
+      .bg{fill:#090D16}.title{font:700 30px Arial;fill:#FFFFFF}.sub{font:15px Arial;fill:#99A9C5}
+      .card{fill:#111A2B;stroke-width:2}.blue{stroke:#67D4FF}.violet{stroke:#9D91FF}.gold{stroke:#E6B95D}.green{stroke:#40D5A1}.rose{stroke:#EB7A91}
+      .eyebrow{font:700 11px Arial;letter-spacing:1.4px}.head{font:700 18px Arial;fill:#FFFFFF}.text{font:14px Arial;fill:#BDC9DF}.small{font:12px Arial;fill:#99A9C5}.number{font:700 14px Arial}.line{stroke:#91A5C9;stroke-width:3;fill:none;marker-end:url(#arrow)}.blueLine{stroke:#67D4FF;stroke-width:3;fill:none;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect class="bg" width="1440" height="820" rx="26"/>
+  <text class="title" x="54" y="58">MangaOne - hela projektets arbetsflode</text>
+  <text class="sub" x="54" y="86">Anvandarroll, lager, beslut och permanent datalagring</text>
+
+  <circle cx="82" cy="145" r="18" fill="#67D4FF"/><circle cx="82" cy="145" r="8" fill="#090D16"/><path class="blueLine" d="M100 145H170"/>
+
+  <rect class="card blue" x="170" y="105" width="280" height="118" rx="18"/><text class="number" x="194" y="132" fill="#67D4FF">01</text><text class="eyebrow" x="232" y="132" fill="#67D4FF">IDENTITET</text><text class="head" x="194" y="166">Registrera eller logga in</text><text class="text" x="194" y="194">Losenord - valfri 2FA - cookie</text>
+  <rect class="card violet" x="530" y="105" width="280" height="118" rx="18"/><text class="number" x="554" y="132" fill="#B6AFFF">02</text><text class="eyebrow" x="592" y="132" fill="#B6AFFF">ROLLSTYRNING</text><text class="head" x="554" y="166">Oppna ratt vy</text><text class="text" x="554" y="194">Reader - Publisher - Admin</text>
+
+  <polygon fill="#151A2D" stroke="#EB7A91" stroke-width="2" points="930,105 1048,105 1088,164 1048,223 930,223 890,164"/><text class="eyebrow" x="936" y="145" fill="#FF9AB0">VAD SKA</text><text class="head" x="936" y="174">anvandaren gora?</text><text class="small" x="936" y="198">LASA / SKAPA / GRANSKA</text>
+  <rect class="card green" x="1150" y="105" width="236" height="118" rx="18"/><text class="number" x="1174" y="132" fill="#40D5A1">04</text><text class="eyebrow" x="1212" y="132" fill="#40D5A1">DATA</text><text class="head" x="1174" y="166">Spara i SQLite</text><text class="text" x="1174" y="194">EF Core och repositories</text>
+
+  <path class="line" d="M450 164H530"/><path class="line" d="M810 164H890"/><path class="line" d="M1088 164H1150"/>
+
+  <path class="line" d="M940 223V300H540"/><text class="eyebrow" x="735" y="286" fill="#67D4FF">LASARE</text>
+  <rect class="card blue" x="54" y="300" width="486" height="150" rx="18"/><text class="eyebrow" x="78" y="330" fill="#67D4FF">03A - LASNING</text><text class="head" x="78" y="368">Valj manga och oppna kapitel</text><text class="text" x="78" y="398">/api/library - /api/series/{id} - /api/chapters/{id}</text><rect x="78" y="416" width="438" height="18" rx="9" fill="#17284A"/><rect x="78" y="416" width="220" height="18" rx="9" fill="#67D4FF" fill-opacity=".55"/>
+
+  <rect class="card violet" x="54" y="480" width="486" height="150" rx="18"/><text class="eyebrow" x="78" y="510" fill="#B6AFFF">FRONTEND - API - CORE</text><text class="head" x="78" y="548">Spara sida och lasstatus</text><text class="text" x="78" y="578">ReadingService kontrollerar sidnumret</text><text class="text" x="78" y="608">PATCH /api/chapters/{id}/progress</text>
+
+  <polygon fill="#151A2D" stroke="#EB7A91" stroke-width="2" points="600,520 680,520 720,555 680,590 600,590 560,555"/><text class="head" x="594" y="560">Giltig sida?</text>
+  <path class="line" d="M540 555H560"/><path class="line" d="M720 555H790V520"/><text class="eyebrow" x="733" y="545" fill="#40D5A1">JA</text>
+
+  <rect class="card rose" x="270" y="658" width="270" height="92" rx="18"/><text class="eyebrow" x="294" y="688" fill="#FF9AB0">NEJ - FELHANTERING</text><text class="head" x="294" y="720">400 Bad Request</text><text class="small" x="294" y="742">Inget ogiltigt varde sparas</text>
+  <path class="line" d="M640 590V658"/><text class="eyebrow" x="650" y="635" fill="#FF9AB0">NEJ</text>
+
+  <rect class="card violet" x="790" y="300" width="310" height="150" rx="18"/><text class="eyebrow" x="814" y="330" fill="#B6AFFF">03B - RECOMMENDATION + CHAT</text><text class="head" x="814" y="368">Manga Buddy och forslag</text><text class="text" x="814" y="398">Lasdata - embeddings - ranking</text><text class="small" x="814" y="426">qwen2.5:3b - nomic-embed-text</text>
+  <path class="line" d="M989 223V300"/><text class="eyebrow" x="998" y="264" fill="#B6AFFF">FRAGA / FORSLAG</text>
+
+  <rect class="card gold" x="790" y="480" width="310" height="150" rx="18"/><text class="eyebrow" x="814" y="510" fill="#E6B95D">03C - CONTENT WORKFLOW</text><text class="head" x="814" y="548">Publisher skapar eller andrar</text><text class="text" x="814" y="578">Serie / kapitel via MangaService</text><text class="small" x="814" y="608">Agarskap kontrolleras av Access</text>
+
+  <polygon fill="#151A2D" stroke="#EB7A91" stroke-width="2" points="1160,500 1260,500 1300,555 1260,610 1160,610 1120,555"/><text class="head" x="1148" y="550">Adminbeslut</text><text class="eyebrow" x="1142" y="578" fill="#FF9AB0">GODKAND / AVSLAGEN</text>
+  <rect class="card green" x="1326" y="480" width="60" height="150" rx="18"/><text class="eyebrow" x="1338" y="532" fill="#40D5A1">SYN</text><text class="head" x="1350" y="565">OK</text>
+
+  <path class="line" d="M989 223V480"/><text class="eyebrow" x="998" y="458" fill="#E6B95D">SKAPA INNEHALL</text><path class="line" d="M1100 555H1120"/><path class="line" d="M1300 555H1326"/>
+
+  <rect x="54" y="770" width="1332" height="6" rx="3" fill="#40D5A1"/><text class="eyebrow" x="54" y="802" fill="#40D5A1">PERMANENT DATA - Users - Series - Chapters - Comments - LibraryEntries - ChapterProgress</text>
+  <path class="line" d="M540 555V770"/><path class="line" d="M790 555V770"/><path class="line" d="M945 450V770"/><path class="line" d="M1210 610V770"/>
+  <circle cx="1408" cy="772" r="22" fill="#090D16" stroke="#40D5A1" stroke-width="5"/><circle cx="1408" cy="772" r="9" fill="#40D5A1"/>
+</svg>

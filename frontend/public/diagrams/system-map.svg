@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1480" height="560" viewBox="0 0 1480 560" role="img" aria-labelledby="title desc">
+  <title id="title">MangaOne system architecture</title>
+  <desc id="desc">Data moves from the Next.js React reader through the API and ReadingService to a SQLite repository and database.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#8191b7"/></marker>
+    <style>
+      .bg{fill:#0a1020}.title{font:700 25px Arial,sans-serif;fill:#f4f7ff}.sub{font:14px Arial,sans-serif;fill:#93a2c2}
+      .label{font:700 11px Arial,sans-serif;letter-spacing:1.6px;fill:#8795b4}.name{font:700 18px Arial,sans-serif;fill:#f5f7ff}
+      .detail{font:14px Arial,sans-serif;fill:#c0cbe0}.tiny{font:12px Arial,sans-serif;fill:#aebbd4}
+      .node{fill:#121d33;stroke:#354566;stroke-width:1.5}.front{stroke:#39c3d6}.api{stroke:#8b7bff}.core{stroke:#43d5a1}.data{stroke:#f2bb64}
+      .arrow{stroke:#8191b7;stroke-width:2;fill:none;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect class="bg" width="1480" height="560" rx="26"/>
+  <text class="title" x="48" y="52">MangaOne · systemöversikt</text>
+  <text class="sub" x="48" y="79">Separata lager: gränssnitt → HTTP API → regler och tjänster → repository → beständig data</text>
+  <text class="label" x="48" y="126">WEBBGRÄNSSNITT</text>
+  <text class="label" x="512" y="126">BACKEND · ASP.NET CORE</text>
+  <text class="label" x="1234" y="126">DATALAGER</text>
+  <rect class="node front" x="42" y="154" width="194" height="152" rx="16"/>
+  <text class="name" x="62" y="190">React / Next.js</text>
+  <text class="detail" x="62" y="222">ReaderScreen</text>
+  <text class="detail" x="62" y="246">MangaReader</text>
+  <text class="tiny" x="62" y="280">lokal sida + UI-state</text>
+  <rect class="node front" x="276" y="154" width="194" height="152" rx="16"/>
+  <text class="name" x="296" y="190">lib/api.ts</text>
+  <text class="detail" x="296" y="222">saveChapterPage()</text>
+  <text class="detail" x="296" y="246">PATCH + JSON</text>
+  <text class="tiny" x="296" y="280">credentials: include</text>
+  <rect class="node api" x="510" y="154" width="194" height="152" rx="16"/>
+  <text class="name" x="530" y="190">Program.cs</text>
+  <text class="detail" x="530" y="222">Minimal API route</text>
+  <text class="detail" x="530" y="246">authorization</text>
+  <text class="tiny" x="530" y="280">HTTP status + response</text>
+  <rect class="node core" x="744" y="154" width="194" height="152" rx="16"/>
+  <text class="name" x="764" y="190">ReadingService</text>
+  <text class="detail" x="764" y="222">SavePage()</text>
+  <text class="detail" x="764" y="246">regler + åtkomst</text>
+  <text class="tiny" x="764" y="280">använder repository</text>
+  <rect class="node core" x="978" y="154" width="194" height="152" rx="16"/>
+  <text class="name" x="998" y="190">Repository</text>
+  <text class="detail" x="998" y="222">IReadingRepository</text>
+  <text class="detail" x="998" y="246">SqliteReadingRepository</text>
+  <text class="tiny" x="998" y="280">EF Core + LINQ</text>
+  <rect class="node data" x="1212" y="154" width="226" height="152" rx="16"/>
+  <text class="name" x="1232" y="190">MangaOneDb</text>
+  <text class="detail" x="1232" y="222">DbSet&lt;ChapterProgress&gt;</text>
+  <text class="detail" x="1232" y="246">SQLite · mangaone.db</text>
+  <text class="tiny" x="1232" y="280">SaveChanges()</text>
+  <path class="arrow" d="M236 230H270"/>
+  <path class="arrow" d="M470 230H504"/>
+  <path class="arrow" d="M704 230H738"/>
+  <path class="arrow" d="M938 230H972"/>
+  <path class="arrow" d="M1172 230H1206"/>
+  <rect x="42" y="354" width="1396" height="148" rx="18" fill="#101a2d" stroke="#283752"/>
+  <text class="label" x="66" y="386">VAD VARJE LAGER ANSVARAR FÖR</text>
+  <text class="detail" x="66" y="423">Frontend: visar sidor och skickar sidnumret.</text>
+  <text class="detail" x="66" y="454">API + service: tar emot anropet, kontrollerar användare/kapitel och tillämpar regler.</text>
+  <text class="detail" x="770" y="423">Repository: isolerar databasläsning och -skrivning.</text>
+  <text class="detail" x="770" y="454">DbContext: mappar C#-modeller till tabeller; SQLite sparar ändringen på disk.</text>
+  <text class="tiny" x="66" y="484">API:t får ReadingService via dependency injection. ReadingService får IReadingRepository, som är kopplad till SqliteReadingRepository.</text>
+</svg>

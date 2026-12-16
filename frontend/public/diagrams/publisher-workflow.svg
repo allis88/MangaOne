@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="720" viewBox="0 0 1440 720" role="img" aria-labelledby="title desc">
+  <title id="title">MangaOne publisher and admin workflow</title>
+  <desc id="desc">A publisher creates or edits a manga series, it waits for admin approval, and approved content becomes visible to readers.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0L9 4.5L0 9Z" fill="#8ca0c8"/></marker>
+    <style>
+      .bg{fill:#0a1020}.title{font:700 25px Arial,sans-serif;fill:#f4f7ff}.sub{font:14px Arial,sans-serif;fill:#93a2c2}
+      .node{fill:#14213a;stroke:#53688e;stroke-width:1.5}.gold{stroke:#e6b95d}.violet{stroke:#9b8cff}.green{stroke:#40d5a1}.red{stroke:#eb7a91}
+      .head{font:700 15px Arial,sans-serif;fill:#f2f5ff}.text{font:13px Arial,sans-serif;fill:#bdc9df}.tag{font:700 10px Arial,sans-serif;letter-spacing:1px;fill:#a8b7d2}
+      .line{stroke:#8ca0c8;stroke-width:2;fill:none;marker-end:url(#arrow)}.label{font:12px Arial,sans-serif;fill:#c6d2e8}
+    </style>
+  </defs>
+  <rect class="bg" width="1440" height="720" rx="26"/>
+  <text class="title" x="42" y="48">Workflow · publicera och granska en serie</text>
+  <text class="sub" x="42" y="75">Roller, status och regler är implementerade i MangaService, MangaSeries och admin-API:t.</text>
+  <rect class="node gold" x="42" y="135" width="230" height="150" rx="16"/><text class="tag" x="62" y="164">PUBLISHER</text><text class="head" x="62" y="193">Fyller i serieformulär</text><text class="text" x="62" y="222">Titel, författare, genre</text><text class="text" x="62" y="246">beskrivning och status</text><text class="text" x="62" y="270">SeriesFormDialog.tsx</text>
+  <rect class="node violet" x="330" y="135" width="250" height="150" rx="16"/><text class="tag" x="350" y="164">ASP.NET CORE</text><text class="head" x="350" y="193">POST /api/series</text><text class="text" x="350" y="222">CanPublish-policy</text><text class="text" x="350" y="246">anropar MangaService</text><text class="text" x="350" y="270">Program.cs · 201 Created</text>
+  <rect class="node violet" x="638" y="135" width="270" height="150" rx="16"/><text class="tag" x="658" y="164">DOMÄNREGLER</text><text class="head" x="658" y="193">MangaService.CreateSeries</text><text class="text" x="658" y="222">MangaSeries validerar fält</text><text class="text" x="658" y="246">Submit(actor, autoApprove)</text><text class="text" x="658" y="270">publisher → pending</text>
+  <rect class="node green" x="1000" y="110" width="185" height="104" rx="16"/><text class="head" x="1020" y="143">Godkänd</text><text class="text" x="1020" y="171">synlig för läsare</text><text class="text" x="1020" y="194">IsApproved = true</text>
+  <rect class="node red" x="1000" y="260" width="185" height="104" rx="16"/><text class="head" x="1020" y="293">Avvisad</text><text class="text" x="1020" y="321">ReviewNote sparas</text><text class="text" x="1020" y="344">kan rättas och skickas in</text>
+  <rect class="node gold" x="1240" y="174" width="160" height="132" rx="16"/><text class="tag" x="1260" y="204">ADMIN</text><text class="head" x="1260" y="233">Granskar</text><text class="text" x="1260" y="261">approve / reject</text><text class="text" x="1260" y="285">/api/admin/series</text>
+  <path class="line" d="M272 210H322"/><path class="line" d="M580 210H630"/>
+  <path class="line" d="M908 210H950V240H1232"/>
+  <path class="line" d="M1240 205H1205V162H1193"/><path class="line" d="M1240 275H1205V314H1193"/>
+  <text class="label" x="1015" y="232">admin granskar kön</text>
+  <path class="line" d="M1000 314H950V390H156V293"/><text class="label" x="594" y="384">rätta och skicka in igen</text>
+  <rect x="42" y="420" width="1358" height="224" rx="18" fill="#101a2d" stroke="#283752"/>
+  <text class="tag" x="66" y="454">CRUD-ENDPOINTS · PUBLISHER-ROLL ELLER ADMIN</text>
+  <rect class="node" x="66" y="480" width="300" height="120" rx="12"/><text class="head" x="88" y="512">CREATE</text><text class="text" x="88" y="543">POST /api/series</text><text class="text" x="88" y="570">MangaService.CreateSeries()</text>
+  <rect class="node" x="392" y="480" width="300" height="120" rx="12"/><text class="head" x="414" y="512">READ</text><text class="text" x="414" y="543">GET /api/publisher/series</text><text class="text" x="414" y="570">hämtar publicistens serier</text>
+  <rect class="node" x="718" y="480" width="300" height="120" rx="12"/><text class="head" x="740" y="512">UPDATE</text><text class="text" x="740" y="543">PUT /api/series/{id}</text><text class="text" x="740" y="570">ägare eller admin kontrolleras</text>
+  <rect class="node" x="1044" y="480" width="330" height="120" rx="12"/><text class="head" x="1066" y="512">DELETE</text><text class="text" x="1066" y="543">DELETE /api/series/{id}</text><text class="text" x="1066" y="570">kapitel tas bort via cascade</text>
+  <text class="text" x="66" y="625">Adminers serier godkänns direkt. Publisher-serier blir pending och visas för läsare först efter godkännande.</text>
+</svg>

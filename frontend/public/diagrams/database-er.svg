@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="760" viewBox="0 0 1440 760" role="img" aria-labelledby="title desc">
+  <title id="title">MangaOne SQLite relational schema</title>
+  <desc id="desc">A clear relational map of Users, MangaSeries, Chapters, LibraryEntries and ChapterProgress, plus supporting Comments and UserAvatars tables.</desc>
+  <defs>
+    <marker id="fk" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0L9 4.5L0 9Z" fill="#96a9cf"/></marker>
+    <style>
+      .bg{fill:#0a1020}.title{font:700 25px Arial,sans-serif;fill:#f4f7ff}.sub{font:14px Arial,sans-serif;fill:#93a2c2}
+      .table{fill:#121d33;stroke:#465a7d;stroke-width:1.5}.head{fill:#1a2a49}.tbl{font:700 15px Arial,sans-serif;fill:#d9d4ff}
+      .col{font:13px Arial,sans-serif;fill:#d6e0f1}.key{font:700 11px Arial,sans-serif;fill:#78d5d5}.edge{fill:none;stroke:#96a9cf;stroke-width:1.8}
+      .note{font:12px Arial,sans-serif;fill:#aebbd4}.tag{font:700 10px Arial,sans-serif;letter-spacing:1px;fill:#9fb0d0}
+    </style>
+  </defs>
+  <rect class="bg" width="1440" height="760" rx="26"/>
+  <text class="title" x="42" y="48">SQLite · databasmodell (ER)</text>
+  <text class="sub" x="42" y="75">PK = primärnyckel · FK = främmande nyckel · linjer visar huvudrelationer</text>
+
+  <path class="edge" d="M180 275V320H530V370" marker-end="url(#fk)"/>
+  <path class="edge" d="M640 275V330H540V370" marker-end="url(#fk)"/>
+  <path class="edge" d="M860 190H1140" marker-end="url(#fk)"/>
+  <path class="edge" d="M1270 275V320H960V370" marker-end="url(#fk)"/>
+  <text class="tag" x="265" y="311">USER 1 → *</text>
+  <text class="tag" x="557" y="350">SERIE 1 → *</text>
+  <text class="tag" x="923" y="178">SERIE 1 → *</text>
+  <text class="tag" x="1071" y="311">KAPITEL 1 → *</text>
+
+  <g>
+    <rect class="table" x="40" y="110" width="280" height="165" rx="12"/><path class="head" d="M52 110H308Q320 110 320 122V146H40V122Q40 110 52 110Z"/><text class="tbl" x="58" y="135">Users</text>
+    <text class="key" x="58" y="172">PK</text><text class="col" x="92" y="172">Id</text>
+    <text class="col" x="58" y="197">Username · unique</text><text class="col" x="58" y="222">DisplayName · Role</text><text class="col" x="58" y="247">PasswordHash · IsBanned</text>
+  </g>
+  <g>
+    <rect class="table" x="590" y="110" width="270" height="165" rx="12"/><path class="head" d="M602 110H848Q860 110 860 122V146H590V122Q590 110 602 110Z"/><text class="tbl" x="608" y="135">MangaSeries</text>
+    <text class="key" x="608" y="172">PK</text><text class="col" x="642" y="172">Id</text><text class="col" x="608" y="197">Title · Author · Genre</text>
+    <text class="col" x="608" y="222">Status · ApprovalStatus</text><text class="key" x="608" y="247">FK</text><text class="col" x="642" y="247">SubmittedById? → Users</text>
+  </g>
+  <g>
+    <rect class="table" x="1140" y="110" width="260" height="165" rx="12"/><path class="head" d="M1152 110H1388Q1400 110 1400 122V146H1140V122Q1140 110 1152 110Z"/><text class="tbl" x="1158" y="135">Chapters</text>
+    <text class="key" x="1158" y="172">PK</text><text class="col" x="1192" y="172">Id</text><text class="key" x="1158" y="197">FK</text><text class="col" x="1192" y="197">MangaSeriesId</text>
+    <text class="col" x="1158" y="222">ChapterNumber · Title</text><text class="col" x="1158" y="247">PageUrlsJson</text><text class="key" x="1158" y="267">UNIQUE</text><text class="col" x="1220" y="267">(SeriesId, Number)</text>
+  </g>
+  <g>
+    <rect class="table" x="360" y="370" width="340" height="180" rx="12"/><path class="head" d="M372 370H688Q700 370 700 382V406H360V382Q360 370 372 370Z"/><text class="tbl" x="378" y="395">LibraryEntries</text>
+    <text class="key" x="378" y="433">PK</text><text class="col" x="412" y="433">Id</text><text class="key" x="378" y="458">FK</text><text class="col" x="412" y="458">UserId → Users</text>
+    <text class="key" x="378" y="483">FK</text><text class="col" x="412" y="483">MangaSeriesId → MangaSeries</text><text class="col" x="378" y="508">ReadingStatus · IsFavorite</text>
+    <text class="key" x="378" y="533">UNIQUE (UserId, MangaSeriesId)</text>
+  </g>
+  <g>
+    <rect class="table" x="790" y="370" width="350" height="180" rx="12"/><path class="head" d="M802 370H1128Q1140 370 1140 382V406H790V382Q790 370 802 370Z"/><text class="tbl" x="808" y="395">ChapterProgress</text>
+    <text class="key" x="808" y="433">PK</text><text class="col" x="842" y="433">Id</text><text class="key" x="808" y="458">FK</text><text class="col" x="842" y="458">UserId → Users</text>
+    <text class="key" x="808" y="483">FK</text><text class="col" x="842" y="483">ChapterId → Chapters</text><text class="col" x="808" y="508">IsRead · LastReadPage</text>
+    <text class="key" x="808" y="533">UNIQUE (UserId, ChapterId)</text>
+  </g>
+
+  <rect x="40" y="600" width="640" height="112" rx="12" fill="#101a2d" stroke="#354566"/>
+  <text class="tag" x="60" y="628">ÖVRIGA TABELLER</text>
+  <text class="tbl" x="60" y="655">UserAvatars</text><text class="col" x="180" y="655">UserId är både PK och FK · en bild per användare</text>
+  <text class="tbl" x="60" y="685">Comments</text><text class="col" x="180" y="685">UserId + MangaSeriesId · ChapterId är valfri FK</text>
+  <rect x="710" y="600" width="690" height="112" rx="12" fill="#101a2d" stroke="#354566"/>
+  <text class="tag" x="732" y="628">VARFÖR KOPPLINGSTABELLER?</text>
+  <text class="col" x="732" y="656">Samma User kan följa många serier och varje serie kan ha många läsare.</text>
+  <text class="col" x="732" y="682">Därför sparas relationen och läsarens egna status i LibraryEntries.</text>
+  <text class="note" x="40" y="740">MangaOneDb.OnModelCreating() definierar nycklar, relationer, unika index och cascade-regler.</text>
+</svg>
