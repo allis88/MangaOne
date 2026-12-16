@@ -1,0 +1,11 @@
+# Only source code goes into the API image: no build output, no local database, no frontend
+**/bin
+**/obj
+*.db
+*.db-shm
+*.db-wal
+frontend
+MangaOne.Tests
+MangaOne.Console
+.git
+.claude
