@@ -1,0 +1,509 @@
+{
+  "info": {
+    "name": "MangaReader API",
+    "description": "Start the API first:\ndotnet run --project MangaOne.Api --no-launch-profile --urls http://localhost:5050\n\nRun one of the 'Log in' requests first. Postman keeps the login cookie and sends it with the other requests.\nDemo accounts: reader/reader123, publisher/publisher123, admin/admin123.\n\nChange the collection variables seriesId / chapterId to test other rows.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5050"
+    },
+    {
+      "key": "seriesId",
+      "value": "1"
+    },
+    {
+      "key": "chapterId",
+      "value": "1"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Auth",
+      "item": [
+        {
+          "name": "Log in as reader",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/auth/login",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"reader\",\n  \"password\": \"reader123\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Log in as publisher",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/auth/login",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"publisher\",\n  \"password\": \"publisher123\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Log in as admin",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/auth/login",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"admin\",\n  \"password\": \"admin123\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Who am I?",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/auth/me"
+          }
+        },
+        {
+          "name": "Log out (204)",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/auth/logout"
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Publisher / Admin (log in as publisher first)",
+      "item": [
+        {
+          "name": "Create series (201)",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/series",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Moonlit Blade\",\n  \"author\": \"Aiko Tanaka\",\n  \"genre\": \"Action\",\n  \"description\": \"A swordswoman hunts spirits by moonlight.\",\n  \"coverImageUrl\": \"https://placehold.co/600x800?text=Moonlit+Blade\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Update series",
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/api/series/{{seriesId}}",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Moonlit Blade\",\n  \"author\": \"Aiko Tanaka\",\n  \"genre\": \"Action\",\n  \"description\": \"A swordswoman hunts spirits by moonlight.\",\n  \"coverImageUrl\": null,\n  \"status\": \"ongoing\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Add chapter (201)",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/series/{{seriesId}}/chapters",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"chapterNumber\": 1,\n  \"title\": \"The Oath\",\n  \"pageUrls\": [\n    \"https://placehold.co/800x1200?text=Ch1+Page+1\",\n    \"https://placehold.co/800x1200?text=Ch1+Page+2\",\n    \"https://placehold.co/800x1200?text=Ch1+Page+3\"\n  ]\n}"
+            }
+          }
+        },
+        {
+          "name": "Update chapter",
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/api/chapters/{{chapterId}}",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"chapterNumber\": 1,\n  \"title\": \"The Oath (revised)\",\n  \"pageUrls\": [\n    \"https://placehold.co/800x1200?text=Ch1+Page+1\",\n    \"https://placehold.co/800x1200?text=Ch1+Page+2\"\n  ]\n}"
+            }
+          }
+        },
+        {
+          "name": "Delete chapter (204)",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/chapters/{{chapterId}}"
+          }
+        },
+        {
+          "name": "Delete series (204)",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/series/{{seriesId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Reader (any logged-in user)",
+      "item": [
+        {
+          "name": "Library",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/library"
+          }
+        },
+        {
+          "name": "Library (filter + search)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/library?readingStatus=reading&search=moon"
+          }
+        },
+        {
+          "name": "Library (favorites)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/library?favorites=true"
+          }
+        },
+        {
+          "name": "Series detail (with my progress)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/series/{{seriesId}}"
+          }
+        },
+        {
+          "name": "Continue reading + read %",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/series/{{seriesId}}/progress"
+          }
+        },
+        {
+          "name": "Set shelf + favorite",
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/api/series/{{seriesId}}/library",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"readingStatus\": \"reading\",\n  \"isFavorite\": true\n}"
+            }
+          }
+        },
+        {
+          "name": "Open chapter (reader view)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/chapters/{{chapterId}}"
+          }
+        },
+        {
+          "name": "Save last read page",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/api/chapters/{{chapterId}}/progress",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"lastReadPage\": 2\n}"
+            }
+          }
+        },
+        {
+          "name": "Mark as read",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/api/chapters/{{chapterId}}/read",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"isRead\": true\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Admin only",
+      "item": [
+        {
+          "name": "List users",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/admin/users"
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. Error tests",
+      "item": [
+        {
+          "name": "Wrong password (401)",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/auth/login",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"reader\",\n  \"password\": \"wrong\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Reader creates series (403 - log in as reader first)",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/series",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Not allowed\",\n  \"author\": \"Reader\",\n  \"genre\": \"Action\",\n  \"description\": \"\",\n  \"coverImageUrl\": null\n}"
+            }
+          }
+        },
+        {
+          "name": "Chapter with empty page list (400)",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/series/{{seriesId}}/chapters",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"chapterNumber\": 99,\n  \"title\": \"No pages\",\n  \"pageUrls\": []\n}"
+            }
+          }
+        },
+        {
+          "name": "Chapter with invalid link (400)",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/series/{{seriesId}}/chapters",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"chapterNumber\": 99,\n  \"title\": \"Bad link\",\n  \"pageUrls\": [\"not-a-link\"]\n}"
+            }
+          }
+        },
+        {
+          "name": "Duplicate chapter number (400)",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/series/{{seriesId}}/chapters",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"chapterNumber\": 1,\n  \"title\": \"Copy of chapter 1\",\n  \"pageUrls\": [\"https://placehold.co/800x1200\"]\n}"
+            }
+          }
+        },
+        {
+          "name": "Page number out of range (400)",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/api/chapters/{{chapterId}}/progress",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"lastReadPage\": 999\n}"
+            }
+          }
+        },
+        {
+          "name": "Series that doesn't exist (404)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/series/9999"
+          }
+        }
+      ]
+    },
+    {
+      "name": "6. Reading history + AI (log in first; AI needs Ollama running)",
+      "item": [
+        {
+          "name": "Reading history",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/history?limit=50",
+            "header": []
+          }
+        },
+        {
+          "name": "Recommendations (from my history)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/recommendations?limit=8",
+            "header": []
+          }
+        },
+        {
+          "name": "AI analysis of my taste",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/recommendations/insight",
+            "header": []
+          }
+        },
+        {
+          "name": "AI status (is Ollama running?)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/ai/status",
+            "header": []
+          }
+        },
+        {
+          "name": "Chat: explain a word",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/ai/chat",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"messages\": [\n    {\n      \"role\": \"user\",\n      \"content\": \"What does isekai mean?\"\n    }\n  ]\n}"
+            }
+          }
+        },
+        {
+          "name": "Chat: describe what you want -> closest manga",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/ai/chat",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"messages\": [\n    {\n      \"role\": \"user\",\n      \"content\": \"Something dark with sword fights and revenge\"\n    }\n  ]\n}"
+            }
+          }
+        },
+        {
+          "name": "Chat: about the series I'm looking at",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/ai/chat",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"messages\": [\n    {\n      \"role\": \"user\",\n      \"content\": \"Tell me about this manga\"\n    }\n  ],\n  \"seriesId\": {{seriesId}}\n}"
+            }
+          }
+        },
+        {
+          "name": "Chat: empty message (400)",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/ai/chat",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"messages\": [\n    {\n      \"role\": \"user\",\n      \"content\": \"   \"\n    }\n  ]\n}"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

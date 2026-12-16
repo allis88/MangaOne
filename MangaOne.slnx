@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="MangaOne.Api/MangaOne.Api.csproj" />
+  <Project Path="MangaOne.Console/MangaOne.Console.csproj" />
+  <Project Path="MangaOne.Core/MangaOne.Core.csproj" />
+  <Project Path="MangaOne.Tests/MangaOne.Tests.csproj" />
+</Solution>

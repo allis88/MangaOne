@@ -1,0 +1,26 @@
+# Dependencies and build output
+**/node_modules/
+**/.next/
+**/bin/
+**/obj/
+
+# Local environment and secrets
+.env
+.env.*
+frontend/.env.local
+
+# Databases and SQLite runtime files
+*.db
+*.db-shm
+*.db-wal
+
+# IDE and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Logs and reports
+*.log
+TestResults/
+coverage/
