@@ -1,0 +1,35 @@
+# MangaReader in Docker
+#
+#   docker compose up --build        then open http://localhost:3000
+#   docker compose down              stop (your data is kept in the "mangaone-data" volume)
+#
+# The AI: by default the API uses Ollama installed on this computer (it's faster there and the
+# models are already downloaded). To run the AI inside Docker as well, see docker-compose.ai.yml.
+
+services:
+  # The website. It forwards /api/... to the api container, so visitors only need this one address.
+  web:
+    build: ./frontend
+    ports:
+      - "${WEB_PORT:-3000}:3000"
+    depends_on:
+      - api
+    restart: unless-stopped
+
+  # The C# API + SQLite database
+  api:
+    build:
+      context: .
+      dockerfile: MangaOne.Api/Dockerfile
+    ports:
+      - "${API_PORT:-5050}:8080"        # only needed for Postman; the website talks to it inside Docker
+    environment:
+      Ai__BaseUrl: ${OLLAMA_URL:-http://host.docker.internal:11434}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"   # lets the container reach Ollama on this computer (also on Linux)
+    volumes:
+      - mangaone-data:/data             # database + login keys survive restarts and rebuilds
+    restart: unless-stopped
+
+volumes:
+  mangaone-data:
